@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Habit Coach</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-left">
+        <h1>🎯 Habit Coach</h1>
+        <p class="date-display" id="dateDisplay"></p>
+      </div>
+      <div class="header-right">
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Stats Overview -->
+    <section class="stats-section">
+      <div class="stat-card">
+        <div class="stat-value" id="totalHabits">0</div>
+        <div class="stat-label">Total Habits</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="todayComplete">0</div>
+        <div class="stat-label">Completed Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="completionRate">0%</div>
+        <div class="stat-label">Completion Rate</div>
+      </div>
+    </section>
+
+    <!-- Motivational Quote -->
+    <section class="quote-section">
+      <blockquote id="quote" class="quote"></blockquote>
+    </section>
+
+    <!-- New Habit Form -->
+    <section class="add-habit-section">
+      <h2>Add New Habit</h2>
+      <form id="newHabitForm">
+        <div class="form-row">
+          <input 
+            type="text" 
+            id="habitName" 
+            placeholder="Habit name (e.g., Drink water, Exercise)" 
+            required
+          >
+          <input 
+            type="text" 
+            id="dailyGoal" 
+            placeholder="Daily goal (e.g., 8 glasses, 30 mins)" 
+            required
+          >
+          <button type="submit" class="btn-add">Add Habit +</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Today's Habits -->
+    <section class="habits-section">
+      <h2>Today's Habits</h2>
+      <div id="habitsList" class="habits-grid">
+        <p class="empty-state">No habits yet. Add one to get started!</p>
+      </div>
+    </section>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Edit Habit</h3>
+          <button class="modal-close" id="closeModal">&times;</button>
+        </div>
+        <form id="editHabitForm">
+          <div class="form-group">
+            <label>Habit Name</label>
+            <input type="text" id="editHabitName" required>
+          </div>
+          <div class="form-group">
+            <label>Daily Goal</label>
+            <input type="text" id="editDailyGoal" required>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn-save">Save Changes</button>
+            <button type="button" class="btn-cancel" id="cancelEdit">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

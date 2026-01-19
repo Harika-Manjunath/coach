@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Coach - Login & Register</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Login Form -->
+    <div class="auth-card" id="loginForm">
+      <div class="auth-header">
+        <h1>🎯 Habit Coach</h1>
+        <p>Build better habits, one day at a time</p>
+      </div>
+
+      <form id="loginFormElement">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input 
+            type="email" 
+            id="loginEmail" 
+            placeholder="your@email.com" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input 
+            type="password" 
+            id="loginPassword" 
+            placeholder="••••••••" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-primary">Sign In</button>
+        <p class="form-toggle">
+          Don't have an account? 
+          <a href="#" onclick="toggleForms(); return false;">Create one</a>
+        </p>
+      </form>
+
+      <div id="loginError" class="error-message"></div>
+    </div>
+
+    <!-- Register Form -->
+    <div class="auth-card hidden" id="registerForm">
+      <div class="auth-header">
+        <h1>🎯 Habit Coach</h1>
+        <p>Start your journey to better habits</p>
+      </div>
+
+      <form id="registerFormElement">
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <input 
+            type="text" 
+            id="registerName" 
+            placeholder="John Doe" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input 
+            type="email" 
+            id="registerEmail" 
+            placeholder="your@email.com" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <input 
+            type="password" 
+            id="registerPassword" 
+            placeholder="••••••••" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="btn-primary">Create Account</button>
+        <p class="form-toggle">
+          Already have an account? 
+          <a href="#" onclick="toggleForms(); return false;">Sign in</a>
+        </p>
+      </form>
+
+      <div id="registerError" class="error-message"></div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
